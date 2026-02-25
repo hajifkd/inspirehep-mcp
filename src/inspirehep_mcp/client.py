@@ -32,16 +32,18 @@ class SearchResult:
     records: list[dict[str, Any]]
 
 
-def build_title_query(title: str, large_collaboration: bool) -> str:
+def build_title_query(title: str, large_collaboration: bool, year: int | None = None) -> str:
     escaped = _escape_quotes(title)
     base_query = f'title "{escaped}"'
-    return _apply_collaboration_filter(base_query, large_collaboration)
+    return _apply_filters(base_query, large_collaboration, year)
 
 
-def build_author_query(authors: list[str], large_collaboration: bool) -> str:
+def build_author_query(
+    authors: list[str], large_collaboration: bool, year: int | None = None
+) -> str:
     clauses = [f'author "{_escape_quotes(author)}"' for author in authors]
     base_query = " and ".join(clauses)
-    return _apply_collaboration_filter(base_query, large_collaboration)
+    return _apply_filters(base_query, large_collaboration, year)
 
 
 class InspireHEPClient:
@@ -177,10 +179,13 @@ def _escape_quotes(value: str) -> str:
     return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def _apply_collaboration_filter(base_query: str, large_collaboration: bool) -> str:
-    if large_collaboration:
-        return base_query
-    return f"{base_query} and ac 1->{DEFAULT_NON_COLLAB_MAX_AUTHORS}"
+def _apply_filters(base_query: str, large_collaboration: bool, year: int | None) -> str:
+    clauses = [base_query]
+    if year is not None:
+        clauses.append(f"year {year}")
+    if not large_collaboration:
+        clauses.append(f"ac 1->{DEFAULT_NON_COLLAB_MAX_AUTHORS}")
+    return " and ".join(clauses)
 
 
 def _first_non_empty(values: Any) -> str | None:

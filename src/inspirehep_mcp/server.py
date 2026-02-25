@@ -28,6 +28,12 @@ class BaseSearchInput(BaseModel):
         default=True,
         description="If true, sort by citation count. If false, sort by most recent date.",
     )
+    year: int | None = Field(
+        default=None,
+        ge=1900,
+        le=2100,
+        description="Optional publication year filter (e.g. 2020).",
+    )
 
 
 class TitleSearchInput(BaseSearchInput):
@@ -69,7 +75,7 @@ class AuthorSearchInput(BaseSearchInput):
 async def inspirehep_search_by_title(params: TitleSearchInput) -> dict[str, Any]:
     """Search INSPIRE-HEP literature by title, excluding large-collaboration papers by default."""
 
-    query = build_title_query(params.title, params.large_collaboration)
+    query = build_title_query(params.title, params.large_collaboration, params.year)
     return await run_search(
         query=query,
         limit=params.limit,
@@ -90,7 +96,7 @@ async def inspirehep_search_by_title(params: TitleSearchInput) -> dict[str, Any]
 async def inspirehep_search_by_author(params: AuthorSearchInput) -> dict[str, Any]:
     """Search INSPIRE-HEP literature by author, excluding large-collaboration papers by default."""
 
-    query = build_author_query(params.author, params.large_collaboration)
+    query = build_author_query(params.author, params.large_collaboration, params.year)
     return await run_search(
         query=query,
         limit=params.limit,

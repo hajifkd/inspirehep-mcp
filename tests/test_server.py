@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import pytest
+from pydantic import ValidationError
 
 from inspirehep_mcp.client import SearchResult
-from inspirehep_mcp.server import AuthorSearchInput, run_search
+from inspirehep_mcp.server import AuthorSearchInput, TitleSearchInput, run_search
 
 
 class FakeClient:
@@ -24,6 +25,16 @@ def test_author_search_input_accepts_multiple_authors() -> None:
 def test_author_search_input_rejects_empty_author_entries() -> None:
     with pytest.raises(ValueError):
         AuthorSearchInput(author=["Witten, Edward", "  "])
+
+
+def test_title_search_input_accepts_year() -> None:
+    params = TitleSearchInput(title="axion", year=2020)
+    assert params.year == 2020
+
+
+def test_title_search_input_rejects_invalid_year() -> None:
+    with pytest.raises(ValidationError):
+        TitleSearchInput(title="axion", year=1800)
 
 
 @pytest.mark.asyncio

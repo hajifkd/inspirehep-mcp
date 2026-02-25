@@ -35,6 +35,7 @@ uv run inspirehep-mcp
 - `sort_by_citation` (default: `true`)
   - `true`: citation数順
   - `false`: 日付の新しい順
+- `year` (optional, 例: `2020`)
 - `limit` (default: `20`)
 
 タイトル検索:

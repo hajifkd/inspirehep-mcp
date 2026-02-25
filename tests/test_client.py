@@ -16,9 +16,19 @@ def test_build_title_query_includes_author_count_and_escaping() -> None:
     assert query == 'title "neutrino \\"mass\\"" and ac 1->10'
 
 
+def test_build_title_query_with_year_filter() -> None:
+    query = build_title_query("neutrino", large_collaboration=False, year=2020)
+    assert query == 'title "neutrino" and year 2020 and ac 1->10'
+
+
 def test_build_author_query_includes_author_count() -> None:
     query = build_author_query(["Witten, Edward"], large_collaboration=False)
     assert query == 'author "Witten, Edward" and ac 1->10'
+
+
+def test_build_author_query_with_year_filter() -> None:
+    query = build_author_query(["Witten, Edward"], large_collaboration=False, year=1998)
+    assert query == 'author "Witten, Edward" and year 1998 and ac 1->10'
 
 
 def test_build_query_with_large_collaboration_enabled() -> None:
