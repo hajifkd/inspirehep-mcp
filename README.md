@@ -28,6 +28,14 @@ uv sync
 uv run inspirehep-mcp
 ```
 
+## Run with MCP Inspector
+
+```bash
+npx -y @modelcontextprotocol/inspector uv run inspirehep-mcp
+```
+
+ターミナルに表示される URL をブラウザで開いてテストできます。
+
 ## Tool Inputs
 
 共通:
