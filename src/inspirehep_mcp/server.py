@@ -87,7 +87,7 @@ class AuthorSearchInput(BaseSearchInput):
     },
 )
 async def inspirehep_search_by_title(params: TitleSearchInput) -> dict[str, Any]:
-    """Search INSPIRE-HEP literature by title, excluding large-collaboration papers by default."""
+    """Search INSPIRE-HEP literature by title."""
 
     query = build_title_query(params.title, params.large_collaboration, params.year)
     return await run_search(
@@ -108,7 +108,7 @@ async def inspirehep_search_by_title(params: TitleSearchInput) -> dict[str, Any]
     },
 )
 async def inspirehep_search_by_fulltext(params: FulltextSearchInput) -> dict[str, Any]:
-    """Search INSPIRE-HEP literature by full text, excluding large-collaboration papers by default."""
+    """Search INSPIRE-HEP literature by full text."""
 
     query = build_fulltext_query(params.fulltext, params.large_collaboration, params.year)
     return await run_search(
@@ -129,7 +129,7 @@ async def inspirehep_search_by_fulltext(params: FulltextSearchInput) -> dict[str
     },
 )
 async def inspirehep_search_by_author(params: AuthorSearchInput) -> dict[str, Any]:
-    """Search INSPIRE-HEP literature by author, excluding large-collaboration papers by default."""
+    """Search INSPIRE-HEP literature by author."""
 
     query = build_author_query(params.author, params.large_collaboration, params.year)
     return await run_search(
