@@ -5,6 +5,7 @@ INSPIRE-HEP (`https://inspirehep.net`) の文献検索を提供する、Python �
 ## Features
 
 - `inspirehep_search_by_title`: タイトル文字列で論文検索
+- `inspirehep_search_by_fulltext`: 本文（full text）キーワードで論文検索
 - `inspirehep_search_by_author`: 著者名で論文検索
 - どちらのツールもデフォルトで巨大コラボ論文を除外（`large_collaboration=false`）
 - 返却項目を最小化してコンテキスト消費を抑制
@@ -41,6 +42,10 @@ uv run inspirehep-mcp
 タイトル検索:
 
 - `title` (required)
+
+本文検索:
+
+- `fulltext` (required)
 
 著者検索:
 

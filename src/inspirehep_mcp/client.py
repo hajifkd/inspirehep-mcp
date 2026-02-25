@@ -38,6 +38,12 @@ def build_title_query(title: str, large_collaboration: bool, year: int | None = 
     return _apply_filters(base_query, large_collaboration, year)
 
 
+def build_fulltext_query(fulltext: str, large_collaboration: bool, year: int | None = None) -> str:
+    escaped = _escape_quotes(fulltext)
+    base_query = f'ft "{escaped}"'
+    return _apply_filters(base_query, large_collaboration, year)
+
+
 def build_author_query(
     authors: list[str], large_collaboration: bool, year: int | None = None
 ) -> str:

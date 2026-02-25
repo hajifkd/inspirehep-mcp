@@ -4,7 +4,12 @@ import pytest
 from pydantic import ValidationError
 
 from inspirehep_mcp.client import SearchResult
-from inspirehep_mcp.server import AuthorSearchInput, TitleSearchInput, run_search
+from inspirehep_mcp.server import (
+    AuthorSearchInput,
+    FulltextSearchInput,
+    TitleSearchInput,
+    run_search,
+)
 
 
 class FakeClient:
@@ -35,6 +40,11 @@ def test_title_search_input_accepts_year() -> None:
 def test_title_search_input_rejects_invalid_year() -> None:
     with pytest.raises(ValidationError):
         TitleSearchInput(title="axion", year=1800)
+
+
+def test_fulltext_search_input_accepts_query() -> None:
+    params = FulltextSearchInput(fulltext="symmetry breaking")
+    assert params.fulltext == "symmetry breaking"
 
 
 @pytest.mark.asyncio

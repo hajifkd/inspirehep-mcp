@@ -6,6 +6,7 @@ from inspirehep_mcp.client import (
     DEFAULT_FIELDS,
     InspireHEPClient,
     build_author_query,
+    build_fulltext_query,
     build_title_query,
     normalize_record,
 )
@@ -29,6 +30,11 @@ def test_build_author_query_includes_author_count() -> None:
 def test_build_author_query_with_year_filter() -> None:
     query = build_author_query(["Witten, Edward"], large_collaboration=False, year=1998)
     assert query == 'author "Witten, Edward" and year 1998 and ac 1->10'
+
+
+def test_build_fulltext_query_with_year_filter() -> None:
+    query = build_fulltext_query("supersymmetry breaking", large_collaboration=False, year=2012)
+    assert query == 'ft "supersymmetry breaking" and year 2012 and ac 1->10'
 
 
 def test_build_query_with_large_collaboration_enabled() -> None:

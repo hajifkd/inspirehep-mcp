@@ -6,7 +6,12 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from .client import InspireHEPClient, build_author_query, build_title_query
+from .client import (
+    InspireHEPClient,
+    build_author_query,
+    build_fulltext_query,
+    build_title_query,
+)
 
 mcp = FastMCP("inspirehep_mcp")
 
@@ -45,6 +50,15 @@ class TitleSearchInput(BaseSearchInput):
     )
 
 
+class FulltextSearchInput(BaseSearchInput):
+    fulltext: str = Field(
+        ...,
+        min_length=1,
+        max_length=300,
+        description="Full-text keyword or phrase to search in paper body.",
+    )
+
+
 class AuthorSearchInput(BaseSearchInput):
     author: list[str] = Field(
         ...,
@@ -76,6 +90,27 @@ async def inspirehep_search_by_title(params: TitleSearchInput) -> dict[str, Any]
     """Search INSPIRE-HEP literature by title, excluding large-collaboration papers by default."""
 
     query = build_title_query(params.title, params.large_collaboration, params.year)
+    return await run_search(
+        query=query,
+        limit=params.limit,
+        sort_by_citation=params.sort_by_citation,
+    )
+
+
+@mcp.tool(
+    name="inspirehep_search_by_fulltext",
+    annotations={
+        "title": "Search INSPIRE-HEP papers by full text",
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": True,
+        "openWorldHint": True,
+    },
+)
+async def inspirehep_search_by_fulltext(params: FulltextSearchInput) -> dict[str, Any]:
+    """Search INSPIRE-HEP literature by full text, excluding large-collaboration papers by default."""
+
+    query = build_fulltext_query(params.fulltext, params.large_collaboration, params.year)
     return await run_search(
         query=query,
         limit=params.limit,
