@@ -28,6 +28,12 @@ uv sync
 uv run inspirehep-mcp
 ```
 
+or 
+
+```bash
+uvx --from git+https://github.com/hajifkd/inspirehep-mcp inspirehep-mcp
+```
+
 ## Run with MCP Inspector
 
 ```bash
