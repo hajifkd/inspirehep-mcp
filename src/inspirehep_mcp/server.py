@@ -4,7 +4,7 @@ from typing import Any
 
 import httpx
 from mcp.server.fastmcp import FastMCP
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .client import InspireHEPClient, build_author_query, build_title_query
 
@@ -40,12 +40,20 @@ class TitleSearchInput(BaseSearchInput):
 
 
 class AuthorSearchInput(BaseSearchInput):
-    author: str = Field(
+    author: list[str] = Field(
         ...,
         min_length=1,
-        max_length=200,
-        description="Author name to search (e.g. 'Witten, Edward').",
+        max_length=10,
+        description="Author names to search (e.g. ['Witten, Edward', 'Maldacena, Juan']).",
     )
+
+    @field_validator("author")
+    @classmethod
+    def validate_author_list(cls, value: list[str]) -> list[str]:
+        cleaned = [item.strip() for item in value]
+        if any(not item for item in cleaned):
+            raise ValueError("author entries must be non-empty strings.")
+        return cleaned
 
 
 @mcp.tool(

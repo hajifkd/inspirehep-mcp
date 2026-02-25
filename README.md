@@ -43,7 +43,7 @@ uv run inspirehep-mcp
 
 著者検索:
 
-- `author` (required)
+- `author` (required, string配列)
 
 ## Test
 

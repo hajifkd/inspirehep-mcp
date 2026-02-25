@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from inspirehep_mcp.client import SearchResult
-from inspirehep_mcp.server import run_search
+from inspirehep_mcp.server import AuthorSearchInput, run_search
 
 
 class FakeClient:
@@ -14,6 +14,16 @@ class FakeClient:
     async def search_literature(self, *, query: str, limit: int, sort: str) -> SearchResult:
         self.calls.append((query, limit, sort))
         return SearchResult(records=self.records)
+
+
+def test_author_search_input_accepts_multiple_authors() -> None:
+    params = AuthorSearchInput(author=["Witten, Edward", "Maldacena, Juan"])
+    assert params.author == ["Witten, Edward", "Maldacena, Juan"]
+
+
+def test_author_search_input_rejects_empty_author_entries() -> None:
+    with pytest.raises(ValueError):
+        AuthorSearchInput(author=["Witten, Edward", "  "])
 
 
 @pytest.mark.asyncio

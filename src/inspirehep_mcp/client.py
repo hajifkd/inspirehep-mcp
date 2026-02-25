@@ -38,9 +38,9 @@ def build_title_query(title: str, large_collaboration: bool) -> str:
     return _apply_collaboration_filter(base_query, large_collaboration)
 
 
-def build_author_query(author: str, large_collaboration: bool) -> str:
-    escaped = _escape_quotes(author)
-    base_query = f'author "{escaped}"'
+def build_author_query(authors: list[str], large_collaboration: bool) -> str:
+    clauses = [f'author "{_escape_quotes(author)}"' for author in authors]
+    base_query = " and ".join(clauses)
     return _apply_collaboration_filter(base_query, large_collaboration)
 
 
